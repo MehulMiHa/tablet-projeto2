@@ -1,0 +1,113 @@
+/* A wider arrangement for the same wall controls. Portrait keeps its own layout. */
+@media (orientation: landscape) and (min-width: 700px) {
+  .dashboard {
+    padding: 14px clamp(22px, 3.4vw, 48px) 18px;
+  }
+  .app-header {
+    height: 54px;
+    margin-bottom: clamp(8px, 2vh, 18px);
+  }
+  .lights-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 36%);
+    grid-template-rows: minmax(0, 1fr);
+    gap: clamp(18px, 3.2vw, 44px);
+  }
+  .room-heading { margin-bottom: 6px; }
+  .room-plan { padding: 4px 14px 8px; }
+  #lightPlan { width: auto; height: 100%; max-height: 100%; }
+  .light-controls { display: flex; justify-content: center; gap: 0; }
+  .control-card { display: block; padding: 15px 22px 6px; }
+  .power-row { min-height: 62px; margin-bottom: 12px; }
+  .range-control + .range-control { margin-top: 12px; }
+  .sync-card { min-height: 68px; margin-top: 10px; }
+
+  /* A whole room can be selected while keeping the confirmation reachable. */
+  body.is-selecting .room-plan { padding-bottom: 76px; }
+  .selection-actions { bottom: 8px; }
+  .selection-hint { top: 6px; }
+
+  .robot-view { overflow-y: auto; }
+  .rocky-clean-home { margin: auto; padding: 12px 0 20px; }
+  .rocky-destinations h1 { margin-bottom: 20px; font-size: clamp(31px, 4.5vw, 45px); }
+  .rocky-choice { min-height: clamp(160px, 28vh, 230px); padding: 23px; }
+  .rocky-choice-symbol { width: 58px; height: 58px; margin-bottom: 16px; border-radius: 18px; }
+  .rocky-choice-symbol .icon { width: 33px; height: 33px; }
+  .rocky-current { margin-top: 18px; }
+  .rocky-alerts:not(:empty) { margin-top: 12px; }
+  .robot-view.has-current-cleaning .rocky-clean-home { max-width: 900px; }
+
+  /* The selection sheet remains scrollable, with its action always visible. */
+  .rocky-clean-sheet {
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    left: auto;
+    width: min(580px, calc(100% - 24px));
+    max-height: none;
+    border: 1px solid #c6e8d91f;
+    border-radius: 24px;
+    transform: translate(35px, 0);
+  }
+  .rocky-clean-sheet.is-open { transform: translate(0, 0); }
+  .rocky-clean-sheet .sheet-header { padding: 15px 25px 10px; }
+  .rocky-clean-sheet .cleaning-tabs { margin: 0 25px 6px; }
+  .rocky-clean-sheet .sheet-scroll { padding: 0 25px 10px; }
+  .rocky-clean-sheet .sheet-footer { padding: 10px 25px 15px; }
+  .rocky-clean-sheet .sheet-footer .button { min-height: 56px; }
+  .rocky-clean-sheet .zone-stage { min-height: 180px; }
+  .rocky-clean-sheet .zone-stage canvas { max-height: 32vh; }
+
+  /* Move the live Rocky card beside the clock rather than below it. */
+  .ambient.has-live-robot:not(.with-frame) .ambient-center {
+    top: 50%;
+    left: 3%;
+    width: 43%;
+    margin: 0;
+    transform: translate(var(--oled-x), calc(-50% + var(--oled-y-factor) * 2vh));
+  }
+  .ambient.has-live-robot:not(.with-frame) .ambient-time { font-size: clamp(88px, 17vw, 190px); }
+  .ambient.has-live-robot:not(.with-frame) .ambient-date { font-size: clamp(20px, 2.4vw, 27px); }
+  .ambient.has-live-robot:not(.with-frame) .ambient-weather { font-size: clamp(17px, 2vw, 23px); }
+  .ambient.has-live-robot:not(.with-frame) .ambient-weather span + span { margin-left: 12px; }
+  .ambient.has-live-robot:not(.with-frame) .ambient-rocky {
+    left: auto;
+    right: 4%;
+    top: 50%;
+    bottom: auto;
+    width: 47%;
+    max-width: none;
+    max-height: calc(100% - 50px);
+    transform: translate(var(--alert-oled-x, 0px), calc(-50% + var(--alert-oled-y, 0px)));
+  }
+  .ambient.with-frame.has-live-robot .ambient-rocky { bottom: 3vh; max-height: 46vh; }
+
+  /* Retain the animated face with enough room for readable replies beside it. */
+  #assistantStage {
+    display: grid;
+    grid-template-columns: minmax(230px, 43%) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 8px 24px;
+    padding: 16px 28px 20px;
+  }
+  #assistantStage .eddy-assistant-portrait {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: min(100%, 350px);
+    height: min(100%, 490px);
+    max-height: 100%;
+    min-height: 0;
+    margin: auto;
+  }
+  #assistantStage .eddy-assistant-copy {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: center;
+    min-height: 0;
+    max-height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 16px 6px;
+  }
+  #assistantStage .eddy-assistant-reply { font-size: clamp(23px, 3vw, 34px); }
+  #assistantStage .eddy-assistant-footer { grid-column: 2; grid-row: 2; width: 100%; margin: 0; }
+}

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <title>Eddy</title>
+    <link rel="stylesheet" href="assets/eddy.css" />
+    <link rel="stylesheet" href="assets/room-motion.css" />
+    <link rel="stylesheet" href="assets/rocky-cleaning.css" />
+    <link rel="stylesheet" href="assets/navigation.css" />
+    <link rel="stylesheet" href="assets/page-navigation.css" />
+    <link rel="stylesheet" href="assets/frame-tablet.css" />
+    <link rel="stylesheet" href="assets/presence.css" />
+    <link rel="stylesheet" href="assets/assistant.css" />
+    <link rel="stylesheet" href="assets/landscape.css" />
+    <link rel="stylesheet" href="assets/rocky-camera.css" />
+    <link rel="stylesheet" href="assets/clock-wake.css" />
+    <script defer src="assets/panel-transition.js"></script>
+    <script defer src="assets/page-navigation.js"></script>
+    <script defer src="assets/frame-transitions.js"></script>
+    <script defer src="assets/frame-tablet.js"></script>
+    <script defer src="assets/vendor/hls.light.min.js"></script>
+    <script defer src="assets/eddy-audio.js"></script>
+    <script defer src="assets/assistant-job-feedback.js"></script>
+    <script defer src="assets/eddy-portrait.js"></script>
+    <script defer src="assets/assistant.js"></script>
+    <script defer src="assets/rocky-camera.js"></script>
+    <script defer src="assets/clock-wake.js"></script>
+    <link rel="stylesheet" href="assets/eddy-call.css">
+    <script defer src="assets/eddy.js"></script>
+    <script defer src="assets/eddy-call.js"></script>
+  </head>
+  <body data-screen="clock">
+    <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.3 5.9a8 8 0 1 0 11.4 0" /></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          />
+        </symbol>
+        <symbol id="i-warm" viewBox="0 0 24 24">
+          <path d="M9 14.7V5a3 3 0 0 1 6 0v9.7a5 5 0 1 1-6 0Z" />
+          <path d="M12 8v10" />
+          <circle cx="12" cy="18" r="1" />
+        </symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24">
+          <path d="M8.5 17c0-3-3-3.5-3-7a6.5 6.5 0 0 1 13 0c0 3.5-3 4-3 7ZM9 20h6m-5 2h4" />
+        </symbol>
+        <symbol id="i-select" viewBox="0 0 24 24">
+          <path
+            d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4"
+          />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+        <symbol id="i-robot" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M5.8 17.4h12.4M7.5 8h9" />
+          <rect x="10" y="5.5" width="4" height="4" rx="1" />
+          <circle cx="16.5" cy="12" r=".7" />
+        </symbol>
+        <symbol id="i-drop" viewBox="0 0 24 24">
+          <path d="M12 2c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12Z" />
+          <path d="M8.5 14a3.5 3.5 0 0 0 3.5 3.5" />
+        </symbol>
+        <symbol id="i-vacuum" viewBox="0 0 24 24">
+          <path d="m6 20 8-12m-1-5 5 3m-7 6 7 4-4 6-8-5" />
+          <path d="m5 18-2 3m5-1-1 2m4-1-1 2" />
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z" /></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 6v6l4 2" />
+        </symbol>
+        <symbol id="i-map" viewBox="0 0 24 24">
+          <path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16" />
+        </symbol>
+        <symbol id="i-area" viewBox="0 0 24 24">
+          <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5M8 8h8v8H8Z" />
+        </symbol>
+        <symbol id="i-tv" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="14" rx="3" />
+          <path d="M8 22h8m-4-4v4" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="m12 3 10 18H2Z" />
+          <path d="M12 9v5m0 3v.1" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="i-photo" viewBox="0 0 24 24">
+          <rect x="3" y="4.5" width="18" height="15" rx="2" />
+          <circle cx="8.5" cy="9.5" r="1.25" />
+          <path d="m4 17 4-4 3 3 4.5-5 4.5 5" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <rect x="6.5" y="2.5" width="11" height="19" rx="2.2" />
+          <path d="M10 18.5h4" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main id="app">
+      <section id="ambient" class="ambient" aria-label="Relógio">
+        <div class="ambient-center">
+          <div id="ambientDate" class="ambient-date"></div>
+          <time id="ambientTime" class="ambient-time">--:--</time>
+          <div id="ambientWeather" class="ambient-weather" aria-label="Temperaturas"></div>
+        </div>
+        <button id="ambientAlert" class="ambient-alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-drop" /></svg
+          ><span
+            ><span id="ambientAlertTitle" class="alert-title"></span
+            ><span id="ambientAlertStatus" class="alert-status"></span></span
+          ><svg class="icon alert-chevron" aria-hidden="true"><use href="#i-chevron" /></svg>
+        </button>
+        <button id="frameSlide" class="frame-slide" type="button" aria-label="Pausar fotografias" hidden></button>
+      </section>
+
+      <div id="dashboard" class="dashboard" aria-hidden="true">
+        <header class="app-header">
+          <button id="clockButton" class="header-clock" aria-label="Voltar ao relógio">
+            <time id="headerTime">--:--</time>
+          </button>
+          <nav class="view-tabs" aria-label="Controlos">
+            <button class="view-tab is-active" data-view="lights" aria-current="page" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-bulb" /></svg>Sala
+            </button>
+            <button class="view-tab" data-view="robot" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-robot" /></svg>Rocky
+            </button>
+            <button class="view-tab" data-view="functions" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-photo" /></svg>Funções
+            </button>
+          </nav>
+          <span id="connectionStatus" class="connection-status"
+            ><span class="connection-dot"></span><span>A ligar</span></span
+          >
+        </header>
+
+        <section id="lightsView" class="view lights-view" aria-label="Iluminação da sala">
+          <div class="room-heading">
+            <details id="lightScope" class="scope-picker">
+              <summary>
+                <span id="selectedLightTitle">Sala</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <div class="scope-options" role="group" aria-label="Grupo de luzes">
+                <button type="button" data-light-group="all" class="is-active">Sala inteira</button>
+                <button type="button" data-light-group="spots">Focos</button>
+                <button type="button" data-light-group="led">Fita LED</button>
+                <button type="button" id="selectLights"><svg class="icon" aria-hidden="true"><use href="#i-select" /></svg>Selecionar na planta</button>
+              </div>
+            </details>
+          </div>
+          <div class="lights-layout">
+            <div class="room-plan" id="roomPlan">
+              <svg
+                id="lightPlan"
+                viewBox="0 0 600 900"
+                role="group"
+                aria-label="Oito focos e fita LED da sala"
+              >
+                <defs>
+                  <filter id="softGlow" x="-70%" y="-70%" width="240%" height="240%">
+                    <feGaussianBlur stdDeviation="10" />
+                  </filter>
+                </defs>
+                <rect class="room-floor" x="37" y="37" width="526" height="826" rx="28" />
+                <rect class="room-trace" x="28" y="28" width="544" height="844" rx="34" pathLength="1" aria-hidden="true" />
+                <g
+                  id="ledFixture"
+                  class="fixture is-unknown"
+                  data-light-id="sanca"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Fita LED, a obter estado"
+                >
+                  <rect
+                    class="led-glow emitted-glow"
+                    x="36"
+                    y="36"
+                    width="528"
+                    height="828"
+                    rx="28"
+                    filter="url(#softGlow)"
+                  />
+                  <rect class="led-light emitted-light" x="36" y="36" width="528" height="828" rx="28" />
+                  <rect
+                    class="led-selection selection-outline"
+                    x="20"
+                    y="20"
+                    width="560"
+                    height="860"
+                    rx="38"
+                  />
+                  <rect class="led-hit" x="36" y="36" width="528" height="828" rx="28" />
+                </g>
+                <g id="spotFixtures"></g>
+              </svg>
+              <div id="lightDragBox" class="light-drag-box" hidden></div>
+              <div id="selectionHint" class="selection-hint" hidden>Toca nos focos ou na fita LED</div>
+              <div id="selectionActions" class="selection-actions" hidden>
+                <button id="cancelSelection" class="button secondary">Cancelar</button
+                ><button id="finishSelection" class="button primary" disabled>
+                  Concluir <svg class="icon"><use href="#i-check" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="light-controls">
+              <div class="control-card">
+                <div class="power-row">
+                  <div>
+                    <p id="selectedLightStatus" class="muted">A obter estado</p>
+                  </div>
+                  <button
+                    id="lightPower"
+                    class="power-button"
+                    aria-label="Ligar luzes selecionadas"
+                    disabled
+                  >
+                    <svg class="icon"><use href="#i-power" /></svg>
+                  </button>
+                </div>
+                <div class="range-control">
+                  <div class="range-heading">
+                    <label for="brightness"
+                      ><svg class="icon"><use href="#i-sun" /></svg>Brilho</label
+                    ><output id="brightnessValue" for="brightness">—</output>
+                  </div>
+                  <input
+                    id="brightness"
+                    type="range"
+                    min="1"
+                    max="100"
+                    value="50"
+                    aria-label="Brilho das luzes selecionadas"
+                    disabled
+                  />
+                </div>
+                <div class="range-control temperature-control">
+                  <div class="range-heading">
+                    <label for="temperature"
+                      ><svg class="icon"><use href="#i-warm" /></svg>Temperatura</label
+                    ><output id="temperatureValue" for="temperature">—</output>
+                  </div>
+                  <input
+                    id="temperature"
+                    type="range"
+                    min="2000"
+                    max="6500"
+                    step="50"
+                    value="3000"
+                    aria-label="Temperatura das luzes selecionadas"
+                    disabled
+                  />
+                  <div class="range-extremes"><span>Quente</span><span>Fria</span></div>
+                </div>
+                <p id="lightFeedback" class="control-feedback" aria-live="polite"></p>
+              </div>
+              <button id="syncToggle" class="sync-card" disabled>
+                <span class="sync-icon"
+                  ><svg class="icon"><use href="#i-tv" /></svg></span
+                ><span class="sync-copy"
+                  ><strong>Sincronização TV</strong><span id="syncStatus">A obter estado</span></span
+                ><span id="syncSwitch" class="switch" aria-hidden="true"><span></span></span></button
+              >
+            </div>
+          </div>
+        </section>
+
+        <section id="robotView" class="view robot-view" aria-label="Aspirador Rocky" hidden>
+          <section id="rockyCamera" class="rocky-camera" aria-label="Câmara do Rocky" hidden>
+            <video id="rockyCameraVideo" autoplay muted playsinline aria-label="Vídeo em direto do Rocky"></video>
+            <div class="rocky-camera-shade" aria-hidden="true"></div>
+            <div class="rocky-camera-overlay">
+              <span class="rocky-camera-live" id="rockyCameraLabel">Câmara do Rocky</span>
+              <p id="rockyCameraStatus" role="status" aria-live="polite">A ligar à câmara…</p>
+              <form id="rockyCameraPinForm" hidden autocomplete="off">
+                <label for="rockyCameraPin">PIN da câmara</label>
+                <p>Se usas um padrão, escreve os pontos pela ordem: 1–3 na primeira linha, 4–6 na segunda e 7–9 na terceira.</p>
+                <div class="rocky-camera-entry"><input id="rockyCameraPin" type="password" inputmode="numeric" minlength="4" maxlength="32" pattern="[0-9]*" autocomplete="off" required /><button type="submit">Ligar</button></div>
+              </form>
+              <button id="rockyCameraRetry" type="button" hidden>Tentar novamente</button>
+              <button id="rockyCameraChangePin" type="button" hidden>Alterar código</button>
+            </div>
+          </section>
+          <div class="rocky-clean-home">
+            <div id="robotDestinations" class="rocky-destinations">
+              <h1 id="robotTitle">Onde vamos limpar?</h1>
+              <div class="rocky-choices">
+                <button id="openCleaning" class="rocky-choice rocky-choice-rooms" type="button" disabled>
+                  <span class="rocky-choice-symbol"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg></span>
+                  <span class="rocky-choice-name"><strong>Divisões</strong><span>Escolhe os espaços</span></span>
+                  <svg class="icon rocky-choice-arrow" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </button>
+                <button id="openZoneCleaning" class="rocky-choice rocky-choice-zone" type="button" disabled>
+                  <span class="rocky-choice-symbol"><svg class="icon" aria-hidden="true"><use href="#i-area" /></svg></span>
+                  <span class="rocky-choice-name"><strong>Uma área</strong><span>Marca uma zona no mapa</span></span>
+                  <svg class="icon rocky-choice-arrow" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="rocky-current" aria-live="polite">
+              <div class="rocky-current-state">
+                <div id="robotVisual" class="rocky-state-icon" aria-hidden="true"><svg class="icon"><use href="#i-robot" /></svg></div>
+                <div>
+                  <h2 id="robotState">A obter estado</h2>
+                  <p id="robotStateDetail" class="muted">A comunicar com o Rocky</p>
+                </div>
+                <span id="robotConnection" class="status-pill" hidden>Sem ligação</span>
+              </div>
+              <div class="rocky-active-actions">
+                <button id="robotPause" class="button primary" type="button" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-pause" /></svg><span>Pausar</span>
+                </button>
+                <button id="robotHome" class="button secondary" type="button" aria-label="Regressar à base" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span>Base</span>
+                </button>
+              </div>
+              <p id="robotActionFeedback" class="rocky-action-feedback" role="status" hidden></p>
+            </div>
+            <div id="robotAlerts" class="rocky-alerts" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="functionsView" class="view functions-view" aria-label="Funções" hidden>
+          <div class="function-grid">
+            <section class="function-card function-radio" aria-labelledby="radioTitle">
+              <h2 id="radioTitle"><span class="function-icon"><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg></span>Multimédia</h2>
+              <div class="station-grid"><button class="frame-toggle" type="button" data-radio="antena1" aria-pressed="false">Antena 1</button>
+              <button class="frame-toggle" type="button" data-radio="orbital" aria-pressed="false">Orbital</button>
+              <button class="frame-toggle" type="button" data-radio="cidade" aria-pressed="false">CDD FM</button>
+              <button class="frame-toggle" type="button" data-radio="comercial" aria-pressed="false">Comercial</button>
+              <button id="watchLivingRoomTv" class="frame-toggle watch-living-room-tv" type="button">Ver TV</button>
+              <button id="showEddyFeatures" class="frame-toggle watch-living-room-tv" type="button">Ver funcionalidades</button>
+              </div>
+              <p id="radioPlaybackStatus" class="frame-status muted" aria-live="polite" hidden></p>
+            </section>
+            <section class="function-card function-assistant" aria-labelledby="assistantSettingsTitle">
+              <h2 id="assistantSettingsTitle"><span id="eddySettingsPortrait" class="function-icon" aria-hidden="true"></span>Eddy</h2>
+              <button id="eddyMasterToggle" class="frame-toggle" type="button" role="switch" aria-checked="true" disabled>
+                <span>Eddy</span><span class="switch" aria-hidden="true"><span></span></span>
+              </button>
+              <button id="assistantToggle" class="frame-toggle" type="button" role="switch" aria-checked="false" aria-describedby="assistantSettingsStatus">
+                <span>Microfone</span>
+                <span class="switch" aria-hidden="true"><span></span></span>
+              </button>
+              <p id="assistantSettingsStatus" class="frame-status muted" aria-live="polite" hidden></p>
+              <div id="occupancySettings" class="frame-toggle" hidden>
+                <span>Câmara</span>
+                <button id="occupancyDebug" class="text-button" type="button" hidden>Calibrar</button>
+                <button id="occupancyToggle" class="occupancy-toggle" type="button" role="switch" aria-label="Câmara" aria-checked="false">
+                  <span class="switch" aria-hidden="true"><span></span></span>
+                </button>
+              </div>
+              <button id="frameToggle" class="frame-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="frameSwitchLabel" aria-describedby="frameStatus" disabled>
+              <span id="frameSwitchLabel">Moldura</span>
+              <span id="frameSwitchVisual" class="switch" aria-hidden="true"><span></span></span>
+            </button>
+              <p id="frameStatus" class="frame-status muted" aria-live="polite" hidden></p>
+            <button id="frameRetry" type="button" class="text-button frame-retry" hidden>Tentar novamente</button>
+              <label class="frame-duration function-sleep" for="sleepDuration"><span>Apagar após</span><select id="sleepDuration" disabled><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="120">2 horas</option></select></label>
+              <div class="connected-phone-row">
+                <button id="pairEddyPhone" class="text-button" type="button">Emparelhar telemóvel</button>
+                <button id="showConnectedPhones" class="text-button" type="button" aria-haspopup="dialog">
+                  <span id="connectedOnLan">–</span> na rede <span id="connectedRemote">–</span> fora
+                </button>
+              </div>
+              <dialog id="occupancyDialog" class="occupancy-dialog" aria-label="Calibrar câmara">
+                <div class="occupancy-preview">
+                  <img id="occupancyPreview" alt="Imagem local da passagem" />
+                  <span id="occupancyLeftLine"></span><span id="occupancyRightLine"></span>
+                </div>
+                <div class="occupancy-colors">
+                  <span><i id="occupancyColorLeft"></i> Esquerda</span>
+                  <span><i id="occupancyColorRight"></i> Direita</span>
+                </div>
+                <pre id="occupancyDiagnostics"></pre>
+                <div class="occupancy-adjustments">
+                  <label>Esquerda (%) <input id="occupancyLeft" type="range" min="5" max="80" value="10" required /></label>
+                  <label>Direita (%) <input id="occupancyRight" type="range" min="20" max="95" value="40" required /></label>
+                  <label>Limiar <input id="occupancyThreshold" type="range" min="2" max="30" value="9" required /></label>
+                  <button type="button" id="occupancyApply">Aplicar</button>
+                  <button type="button" id="occupancyBackground">Captar fundo vazio</button>
+                  <button type="button" id="occupancyClose">Fechar</button>
+                  <button type="button" id="occupancyDebugOff">Desligar câmara</button>
+                </div>
+                <div class="frame-toggle" id="occupancyControls" hidden>
+                <span id="occupancyCount" role="status">A contar…</span>
+                <button id="occupancyReset" class="text-button" type="button" aria-label="Repor contagem a zero" disabled>Repor</button>
+              </div>
+              </dialog>
+              <button id="darkModeToggle" class="frame-toggle" type="button" role="switch" aria-checked="true">
+                <span>Modo escuro</span><span class="switch is-on" aria-hidden="true"><span></span></span>
+              </button>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+    <aside id="radioNowPlaying" class="radio-now-playing" aria-label="Rádio" hidden>
+      <p id="radioNowStation" role="status"></p>
+      <label for="radioVolume" hidden>Volume <output id="radioVolumeValue">100%</output></label>
+      <input id="radioVolume" hidden type="range" min="0" max="100" step="1" value="100" />
+      <button id="stopRadio" type="button" class="text-button">Parar rádio</button>
+    </aside>
+
+
+    <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+    <section
+      id="cleaningSheet"
+      class="sheet rocky-clean-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cleaningTitle"
+      hidden
+    >
+      <header class="sheet-header">
+        <h2 id="cleaningTitle">Onde limpar?</h2>
+        <button id="closeCleaning" class="icon-button" type="button" aria-label="Fechar">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </header>
+      <div class="cleaning-tabs" role="tablist" aria-label="Escolher local">
+        <button id="roomsTab" role="tab" aria-selected="true" class="is-active">Divisões</button
+        ><button id="zoneTab" role="tab" aria-selected="false">
+          <svg class="icon"><use href="#i-area" /></svg>Uma área
+        </button>
+      </div>
+      <div class="sheet-scroll">
+        <div class="rocky-room-tools">
+            <details id="roomModePicker" class="scope-picker">
+              <summary>
+                <svg class="icon" aria-hidden="true"><use id="roomModeIcon" href="#i-vacuum" /></svg>
+                <span id="roomModeName">Aspirar</span>
+                <svg class="icon rocky-mode-chevron" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <div class="scope-options" role="group" aria-label="Modo de limpeza">
+                <button type="button" data-clean-mode="vacuum"><svg class="icon" aria-hidden="true"><use href="#i-vacuum" /></svg>Aspirar</button>
+                <button type="button" data-clean-mode="mop"><svg class="icon" aria-hidden="true"><use href="#i-drop" /></svg>Lavar</button>
+                <button type="button" data-clean-mode="vacuum_mop"><svg class="icon" aria-hidden="true"><use href="#i-robot" /></svg>Aspirar → lavar</button>
+              </div>
+            </details>
+            <button id="selectAllRooms" class="text-button rocky-all-rooms" type="button">Todas</button>
+        </div>
+        <div id="roomsPanel" role="tabpanel" aria-labelledby="roomsTab">
+          <div id="roomList" class="room-list">
+            <p class="empty-state">A obter divisões do Rocky…</p>
+          </div>
+        </div>
+        <div id="zonePanel" role="tabpanel" aria-labelledby="zoneTab" hidden>
+          <div id="zoneStage" class="zone-stage">
+            <p id="zoneMessage" class="empty-state">A obter o mapa real…</p>
+            <canvas
+              id="zoneCanvas"
+              hidden
+              aria-label="Mapa da casa. Arrasta a área ou os seus cantos para escolher onde limpar."
+            ></canvas>
+          </div>
+          <p id="zoneHint" class="zone-hint">Arrasta a área e ajusta os cantos.</p>
+        </div>
+        <details id="cleaningSettings" class="rocky-settings" hidden>
+          <summary>
+            <span>Intensidade</span><span id="cleaningSettingSummary"></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
+          <div class="cleaning-settings">
+          <div id="suctionSetting" class="range-control">
+            <div class="range-heading">
+              <label for="suction">Sucção</label><output id="suctionValue">Normal</output>
+            </div>
+            <input id="suction" type="range" min="101" max="104" value="102" />
+          </div>
+          <div id="waterSetting" class="range-control">
+            <div class="range-heading">
+              <label for="water">Água</label><output id="waterValue">15 / 30</output>
+            </div>
+            <input id="water" type="range" min="1" max="30" value="15" />
+          </div>
+          </div>
+        </details>
+      </div>
+      <footer class="sheet-footer">
+        <p id="cleaningSummary" aria-live="polite">Escolhe pelo menos uma divisão.</p>
+        <p id="cleaningError" class="inline-error" role="alert" hidden></p>
+        <button id="startCleaning" class="button primary" disabled>
+          Iniciar limpeza <svg class="icon"><use href="#i-arrow" /></svg>
+        </button>
+      </footer>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <svg class="icon"><use href="#i-check" /></svg><span></span>
+    </div>
+    <div id="emergencyLight" class="emergency-light" hidden>
+      <svg class="icon"><use href="#i-bulb" /></svg><span>Luz de emergência</span>
+    </div>
+  <dialog id="frameDurationDialog" class="frame-duration-dialog" aria-labelledby="frameDurationTitle">
+  <form method="dialog">
+    <h2 id="frameDurationTitle">Ligar a Moldura?</h2>
+    <label class="frame-duration" for="frameDuration"><span>Durante quanto tempo?</span><select id="frameDuration"><option value="30">30 minutos</option><option value="60">1 hora</option><option value="180">3 horas</option><option value="480">8 horas</option></select></label>
+    <div class="frame-duration-actions"><button type="button" class="button" id="cancelFrameDuration">Cancelar</button><button type="submit" class="button primary">Ligar</button></div>
+  </form>
+</dialog>
+<dialog id="eddyPairDialog" class="frame-duration-dialog" aria-labelledby="eddyPairTitle">
+  <h2 id="eddyPairTitle">Emparelhar telemóvel</h2>
+  <p>No telemóvel, abre as definições da Eddy e introduz este código em «Emparelhar com o tablet».</p>
+  <p id="eddyPairCode" role="status"></p>
+  <div class="frame-duration-actions"><button type="button" class="button" id="closeEddyPair">Fechar</button></div>
+</dialog>
+<dialog id="connectedPhonesDialog" class="frame-duration-dialog" aria-labelledby="connectedPhonesTitle">
+  <h2 id="connectedPhonesTitle">Telemóveis ligados</h2>
+  <div id="connectedPhoneNames" role="status"></div>
+  <div class="frame-duration-actions"><button type="button" class="button" id="closeConnectedPhones">Fechar</button></div>
+</dialog>
+</body>
+</html>

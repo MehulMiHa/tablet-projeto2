@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "localCommands": true,
+  "provider": "groq",
+  "freeTierOnly": true,
+  "apiKey": "",
+  "model": "openai/gpt-oss-120b",
+  "transcriptionModel": "whisper-large-v3-turbo",
+  "webSearch": false,
+  "searchApiKey": "",
+  "maxRequestsPerHour": 30
+}

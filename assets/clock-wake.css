@@ -1,0 +1,51 @@
+.clock-wake-art {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.clock-wake-playing .ambient-time {
+  animation: clock-wake-clock 1600ms linear both;
+}
+
+.clock-wake-playing :is(.ambient-date, .ambient-weather > span) {
+  animation-duration: 660ms;
+  animation-delay: var(--clock-wake-delay);
+  animation-timing-function: cubic-bezier(.19,.75,.24,1);
+  animation-fill-mode: both;
+  transform-origin: 50% 50%;
+}
+
+.clock-wake-playing .clock-wake-rise { animation-name: clock-wake-rise; }
+.clock-wake-playing .clock-wake-fold { animation-name: clock-wake-fold; }
+.clock-wake-playing .clock-wake-sweep { animation-name: clock-wake-sweep; }
+
+@keyframes clock-wake-clock {
+  0%, 67% { opacity: 0; }
+  81% { opacity: .58; }
+  100% { opacity: 1; }
+}
+@keyframes clock-wake-rise {
+  from { opacity: 0; transform: translateY(calc(24px * var(--clock-wake-side))) scale(.88,.56); clip-path: inset(49% 35%); }
+  42% { opacity: .66; clip-path: inset(4% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+@keyframes clock-wake-fold {
+  from { opacity: 0; transform: perspective(360px) rotateX(calc(68deg * var(--clock-wake-side))) translateY(calc(22px * var(--clock-wake-side))); clip-path: inset(43% 5%); }
+  44% { opacity: .7; clip-path: inset(0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+@keyframes clock-wake-sweep {
+  from { opacity: 0; transform: translateX(calc(30px * var(--clock-wake-side))) scaleX(.95); clip-path: polygon(40% 49%, 60% 49%, 60% 51%, 40% 51%); }
+  48% { opacity: .72; clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%); }
+  to { opacity: 1; transform: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock-wake-art { display: none; }
+  .clock-wake-playing :is(.ambient-time, .ambient-date, .ambient-weather > span) { animation: none; }
+}

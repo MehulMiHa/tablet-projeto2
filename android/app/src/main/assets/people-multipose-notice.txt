@@ -1,0 +1,5 @@
+MoveNet.MultiPose Lightning float16, version 1 (Google).
+Source: https://www.kaggle.com/models/google/movenet/tfLite/multipose-lightning-tflite-float16/1
+Model card and license: https://storage.googleapis.com/movenet/MoveNet.MultiPose%20Model%20Card.pdf
+SHA-256: d4489f89e6bd6777a8b9a1a16189832131f84ff90d82fae729e670b84d7948dd
+Used for anonymous, on-device people counting. No frames or keypoints are saved or sent.
